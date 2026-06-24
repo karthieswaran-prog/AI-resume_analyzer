@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Technical Quiz</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            margin:0;
+            padding:20px;
+        }
+
+        .container{
+            max-width:900px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            color:#333;
+        }
+
+        .question-box{
+            margin-bottom:25px;
+            padding:15px;
+            border:1px solid #ddd;
+            border-radius:8px;
+        }
+
+        .question{
+            font-weight:bold;
+            margin-bottom:10px;
+        }
+
+        .option{
+            margin:8px 0;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Technical Assessment Quiz</h1>
+
+    <form th:action="@{/submitQuiz}" method="post">
+
+        <div class="question-box"
+             th:each="q,stat : ${questions}">
+
+            <div class="question">
+                Q<span th:text="${stat.count}"></span>.
+                <span th:text="${q.question}"></span>
+            </div>
+
+            <div class="option">
+                <input type="radio"
+                       th:name="${'q' + q.id}"
+                       th:value="${q.optionA}"
+                       required>
+
+                <span th:text="${q.optionA}"></span>
+            </div>
+
+            <div class="option">
+                <input type="radio"
+                       th:name="${'q' + q.id}"
+                       th:value="${q.optionB}">
+
+                <span th:text="${q.optionB}"></span>
+            </div>
+
+            <div class="option">
+                <input type="radio"
+                       th:name="${'q' + q.id}"
+                       th:value="${q.optionC}">
+
+                <span th:text="${q.optionC}"></span>
+            </div>
+
+            <div class="option">
+                <input type="radio"
+                       th:name="${'q' + q.id}"
+                       th:value="${q.optionD}">
+
+                <span th:text="${q.optionD}"></span>
+            </div>
+
+        </div>
+
+        <button type="submit">
+            Submit Quiz
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
